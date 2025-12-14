@@ -1,0 +1,311 @@
+:root{
+  --green-700:#195a3b;
+  --green-500:#2e8b57;
+  --accent:#e7f6e7;
+  --bg:#f3f3ef;
+  --muted:#6b6b6b;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+
+*{
+  box-sizing:border-box;
+}
+
+/* Headings */
+h1,h2,h3{
+  font-family:'Playfair Display', Georgia, serif;
+}
+
+body{
+  font-family:'Poppins', Segoe UI, Arial, sans-serif;
+  margin:0;
+  color:#123;
+  background:var(--bg);
+  background-image:linear-gradient(180deg,rgba(0,0,0,0.01),rgba(255,255,255,0.01));
+}
+
+/* Header */
+.site-header{
+  background:var(--green-700);
+}
+
+.nav{
+  max-width:1500px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 28px;
+}
+
+.logo{
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+  font-size:1.15rem;
+}
+
+.nav-links a{
+  margin-left:22px;
+  color:rgba(255,255,255,0.95);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  letter-spacing:0.2px;
+}
+
+.nav-links a.active{
+  font-weight:700;
+  background:rgba(255,255,255,0.08);
+}
+
+.nav-links a:hover{
+  background:rgba(255,255,255,0.06);
+}
+
+/* Hero */
+.hero{
+  padding:40px 18px;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+  color:white;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 100%);
+  z-index:0;
+}
+
+.hero-inner{
+  max-width:1500px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+
+.profile{
+  background:rgba(255,255,255,0.05);
+  padding:18px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.profile-pic{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid rgba(255,255,255,0.2);
+}
+
+.name{
+  color:var(--green-700);
+  font-size:3.2rem;
+  margin:0;
+  text-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+
+.lead{
+  font-family:'Playfair Display', Georgia, serif;
+  font-style:italic;
+  font-size:1.15rem;
+  color:var(--green-500);
+  text-shadow:0 2px 8px rgba(0,0,0,0.35);
+}
+
+.btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:12px 20px;
+  background:var(--green-500);
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+}
+
+/* Content */
+.content{
+  max-width:1100px;
+  margin:20px auto;
+  padding:0 18px;
+}
+
+.visit{
+  margin-bottom:28px;
+  border-left:4px solid var(--green-500);
+  padding:12px 18px;
+  background:white;
+  border-radius:8px;
+}
+
+.desc{
+  color:var(--muted);
+  margin-top:8px;
+}
+
+/* ===============================
+   THUMBNAILS + BOUNCE ANIMATION
+   =============================== */
+.thumbs img{
+  width:220px;
+  height:150px;
+  object-fit:cover;
+  border-radius:6px;
+  cursor:pointer;
+  border:3px solid transparent;
+
+  transition:
+    transform 0.35s cubic-bezier(.25,.8,.25,1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.thumbs img:hover{
+  transform: translateY(-8px) scale(1.05);
+  border-color: var(--green-500);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+}
+
+/* Footer */
+.site-footer{
+  background:#f3f3ef;
+  padding:18px;
+  text-align:center;
+  border-top:1px solid #e6efe6;
+}
+
+/* ===============================
+   MODAL
+   =============================== */
+.modal{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(6px);
+  z-index:1200;
+}
+
+.modal.hidden{
+  display:none;
+}
+
+.modal-inner{
+  position:relative;
+  max-width:1000px;
+  width:90%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+#modal-img{
+  max-width:100%;
+  max-height:80vh;
+  object-fit:contain;
+  border-radius:6px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.45);
+  cursor:grab;
+  transition:transform 0.15s ease;
+}
+
+#modal-img:active{
+  cursor:grabbing;
+}
+
+.modal-close{
+  position:absolute;
+  right:8px;
+  top:8px;
+  background:white;
+  border:none;
+  font-size:20px;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+}
+
+/* ===============================
+   MODAL NAVIGATION ARROWS
+   =============================== */
+.modal-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:var(--green-500);
+  color:white;
+  border:none;
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  cursor:pointer;
+  z-index:20;
+}
+
+#modal-prev{
+  left:-60px; /* fixed to left of image */
+}
+
+#modal-next{
+  right:-60px; /* fixed to right of image */
+}
+
+@media(max-width:820px){
+  #modal-prev { left:-40px; }
+  #modal-next { right:-40px; }
+
+  .thumbs img{
+    width:48%;
+    height:auto;
+  }
+}
+
+/* ===============================
+   MODAL IMAGE ZOOM
+   =============================== */
+.zoom-toolbar{
+  position:absolute;
+  top:-48px;
+  right:0;
+  display:flex;
+  gap:8px;
+  z-index:10;
+}
+
+.zoom-toolbar button{
+  background:var(--green-500);
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}

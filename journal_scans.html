@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Journal Scans — Trip Journal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-nature">
+  <header class="site-header">
+    <nav class="nav">
+      <a class="logo" href="index.html">Cebu & Bohol Journal</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cebu.html">Cebu</a>
+        <a href="bohol.html">Bohol</a>
+        <a href="reflection.html">Reflection</a>
+        <a href="journal_scans.html" class="active">Journal Scans</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>Scanned Journal — 9 Pages</h1>
+    <p class="desc">These are scans of my printed journal pages from the trip. Click any image to view it larger with notes on the right.</p>
+
+    <div class="visit">
+      <div class="thumbs">
+        <!-- expected files: images/journal/scan1.jpg ... scan9.jpg -->
+        <img src="images/journal_certificate/page 1.png" data-group="journal" data-index="0" alt="Page 1">
+        <img src="images/journal_certificate/page 2.png" data-group="journal" data-index="1" alt="Page 2">
+        <img src="images/journal_certificate/page 3.png" data-group="journal" data-index="2" alt="Page 3">
+        <img src="images/journal_certificate/page 4.png" data-group="journal" data-index="3" alt="Page 4">
+        <img src="images/journal_certificate/page 5.png" data-group="journal" data-index="4" alt="Page 5">
+        <img src="images/journal_certificate/page 6.png" data-group="journal" data-index="5" alt="Page 6">
+        <img src="images/journal_certificate/page 7.png" data-group="journal" data-index="6" alt="Page 7">
+      </div>
+
+      <h2 style="margin-top:18px">Certificate</h2>
+      <div class="thumbs">
+        <!-- certificate image (place your file at images/journal/certificate.jpg) -->
+        <img src="images/journal_certificate/certificate.jpg" data-group="certificate" data-index="0" alt="Certification Document">
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer"><small>Trip journal • Journal Scans</small></footer>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+  <div class="modal-inner">
+    <button id="modal-close" class="modal-close">×</button>
+    <button id="modal-prev" class="modal-nav">‹</button>
+
+    <div class="modal-content">
+
+      <!-- ZOOM CONTROLS -->
+      <div class="zoom-toolbar">
+        <button id="zoom-out">−</button>
+        <button id="zoom-reset">Reset</button>
+        <button id="zoom-in">＋</button>
+      </div>
+
+      <img id="modal-img" src="" alt="">
+      <div class="modal-desc" id="modal-desc"></div>
+    </div>
+
+    <button id="modal-next" class="modal-nav">›</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
